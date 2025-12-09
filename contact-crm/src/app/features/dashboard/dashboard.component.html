@@ -1,0 +1,51 @@
+<div class="card">
+  <h1>Dashboard</h1>
+  <ng-container *ngIf="stats$ | async as stats">
+    <div class="stats">
+      <div class="card">
+        <h3>Total contacts</h3>
+        <p>{{ stats.totalContacts }}</p>
+      </div>
+      <div class="card">
+        <h3>Favorites</h3>
+        <p>{{ stats.totalFavorites }}</p>
+      </div>
+      <div class="card">
+        <h3>Categories</h3>
+        <p>{{ stats.totalCategories }}</p>
+      </div>
+    </div>
+
+    <div class="card" *ngIf="stats.latestContacts.length > 0">
+      <h3>Latest contacts</h3>
+      <ul>
+        <li *ngFor="let c of stats.latestContacts">
+          {{ c | fullName }} – {{ c.company || 'No company' }}
+        </li>
+      </ul>
+    </div>
+  </ng-container>
+</div>
+
+<div class="card">
+  <h2>Data backup & transfer</h2>
+  <p>Export every contact and category to a JSON file or import a backup later on.</p>
+  <div class="import-actions">
+    <button class="primary" type="button" (click)="onExportBackup()">Export JSON</button>
+    <input
+      #backupInput
+      type="file"
+      accept="application/json"
+      (change)="onImportBackup($event)"
+      hidden
+    />
+    <button class="secondary" type="button" (click)="backupInput.click()">Import JSON</button>
+  </div>
+
+  <div *ngIf="importSuccess" class="success">
+    {{ importSuccess }}
+  </div>
+  <div *ngIf="importError" class="error">
+    {{ importError }}
+  </div>
+</div>

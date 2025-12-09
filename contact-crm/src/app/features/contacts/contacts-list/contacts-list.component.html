@@ -1,0 +1,64 @@
+<div class="card">
+  <div class="form-field">
+    <button class="primary" routerLink="/contacts/new">+ New contact</button>
+  </div>
+
+  <form [formGroup]="filterForm" class="card" style="margin-top: 1rem;">
+    <div class="form-field">
+      <label for="search">Search by name</label>
+      <input id="search" type="text" formControlName="search" placeholder="Type a name..." />
+    </div>
+
+    <div class="form-field">
+      <label for="category">Category</label>
+      <select id="category" formControlName="categoryId">
+        <option value="all">All</option>
+        <option *ngFor="let cat of (categories$ | async) ?? []" [value]="cat.id">
+          {{ cat.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label>
+        <input type="checkbox" formControlName="favoritesOnly" />
+        Favorites only
+      </label>
+    </div>
+
+    <div class="form-field">
+      <label for="sortBy">Sort by</label>
+      <select id="sortBy" formControlName="sortBy">
+        <option *ngFor="let opt of sortOptions" [value]="opt.value">
+          {{ opt.label }}
+        </option>
+      </select>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Contacts</h2>
+  <div *ngIf="(contacts$ | async) as contacts">
+    <p *ngIf="contacts.length === 0">No contacts yet.</p>
+
+    <div *ngFor="let c of contacts; trackBy: trackByContactId" class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <strong [innerHTML]="(c | fullName) | highlight: currentSearchTerm"></strong>
+          <div>{{ c.jobTitle }} @ {{ c.company || 'No company' }}</div>
+          <div>{{ c.email }}</div>
+          <div>{{ c.phone }}</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+          <button class="secondary" [routerLink]="['/contacts', c.id]">Details</button>
+          <button class="secondary" [routerLink]="['/contacts', c.id, 'edit']">Edit</button>
+          <button class="secondary" (click)="onToggleFavorite(c)">
+            {{ c.favorite ? '★ Unfavorite' : '☆ Favorite' }}
+          </button>
+          <button class="danger" (click)="onDelete(c)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

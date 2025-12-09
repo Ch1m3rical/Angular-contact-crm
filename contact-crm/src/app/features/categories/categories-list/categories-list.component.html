@@ -1,0 +1,27 @@
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h1>Categories</h1>
+    <button class="primary" routerLink="/categories/new">+ New category</button>
+  </div>
+
+  <div *ngIf="(categories$ | async) as categories">
+    <p *ngIf="categories.length === 0">No categories yet.</p>
+
+    <div *ngFor="let c of categories" class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+        <div>
+          <strong>{{ c.name }}</strong>
+          <span
+            style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-left: 0.5rem;"
+            [style.backgroundColor]="c.color"
+          ></span>
+          <div>Created at: {{ c.createdAt | date: 'medium' }}</div>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button class="secondary" [routerLink]="['/categories', c.id]">View contacts</button>
+          <button class="secondary" [routerLink]="['/categories', c.id, 'edit']">Edit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

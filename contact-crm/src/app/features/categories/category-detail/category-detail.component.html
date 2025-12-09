@@ -1,0 +1,32 @@
+<div class="card" *ngIf="category as cat">
+  <h1>
+    {{ cat.name }}
+    <span
+      style="display: inline-block; width: 16px; height: 16px; border-radius: 999px; margin-left: 0.5rem;"
+      [style.backgroundColor]="cat.color"
+    ></span>
+  </h1>
+
+  <p>Created at: {{ cat.createdAt | date: 'medium' }}</p>
+
+  <div class="card">
+    <h2>Contacts in this category</h2>
+    <p *ngIf="contacts.length === 0">No contacts in this category.</p>
+
+    <ul *ngIf="contacts.length > 0">
+      <li *ngFor="let c of contacts">
+        <a [routerLink]="['/contacts', c.id]">{{ c | fullName }}</a>
+      </li>
+    </ul>
+  </div>
+
+  <div *ngIf="deleteError" class="error" style="margin-top: 0.5rem;">
+    {{ deleteError }}
+  </div>
+
+  <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+    <button class="secondary" [routerLink]="['/categories', cat.id, 'edit']">Edit category</button>
+    <button class="danger" type="button" (click)="onDeleteCategory()">Delete category</button>
+    <button class="secondary" routerLink="/categories">Back to list</button>
+  </div>
+</div>

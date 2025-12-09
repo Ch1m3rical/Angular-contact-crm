@@ -1,0 +1,19 @@
+<div class="card" *ngIf="contact as c">
+  <h1>{{ c | fullName }}</h1>
+  <p><strong>Email:</strong> {{ c.email }}</p>
+  <p><strong>Phone:</strong> {{ c.phone || 'N/A' }}</p>
+  <p><strong>Company:</strong> {{ c.company || 'N/A' }}</p>
+  <p><strong>Job title:</strong> {{ c.jobTitle || 'N/A' }}</p>
+  <p><strong>Category:</strong> {{ categoryName }}</p>
+  <p><strong>Notes:</strong> {{ c.notes || 'No notes' }}</p>
+  <p><strong>Favorite:</strong> {{ c.favorite ? 'Yes' : 'No' }}</p>
+
+  <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+    <button class="secondary" (click)="onToggleFavorite()">
+      {{ c.favorite ? '★ Unfavorite' : '☆ Favorite' }}
+    </button>
+    <button class="secondary" [routerLink]="['/contacts', c.id, 'edit']">Edit</button>
+    <button class="danger" (click)="onDelete()">Delete</button>
+    <button class="secondary" routerLink="/contacts">Back to list</button>
+  </div>
+</div>

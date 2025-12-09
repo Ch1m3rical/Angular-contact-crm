@@ -1,0 +1,24 @@
+<div class="card">
+  <h1>{{ isEditMode ? 'Edit category' : 'New category' }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="form-field">
+      <label for="name">Name *</label>
+      <input id="name" type="text" formControlName="name" appAutofocus />
+      <div class="error" *ngIf="getError('name') as error">{{ error }}</div>
+    </div>
+
+    <div class="form-field">
+      <label for="color">Color *</label>
+      <input id="color" type="color" formControlName="color" />
+      <div class="error" *ngIf="getError('color') as error">{{ error }}</div>
+    </div>
+
+    <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+      <button class="primary" type="submit" [disabled]="form.invalid">
+        {{ isEditMode ? 'Update category' : 'Create category' }}
+      </button>
+      <button class="secondary" type="button" routerLink="/categories">Cancel</button>
+    </div>
+  </form>
+</div>

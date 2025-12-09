@@ -1,0 +1,20 @@
+<div class="card">
+  <h1>Favorite contacts</h1>
+  <div *ngIf="(favorites$ | async) as favorites">
+    <p *ngIf="favorites.length === 0">No favorites yet.</p>
+
+    <div *ngFor="let c of favorites" class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <strong>{{ c | fullName }}</strong>
+          <div>{{ c.jobTitle }} @ {{ c.company || 'No company' }}</div>
+          <div>{{ c.email }}</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.25rem;">
+          <button class="secondary" [routerLink]="['/contacts', c.id]">Details</button>
+          <button class="secondary" (click)="onToggleFavorite(c)">★ Remove favorite</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
